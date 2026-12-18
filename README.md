@@ -95,4 +95,47 @@ Antes de iniciar, tenha instalado:
 
 ```bash
 git clone https://github.com/DanielBandini/fecapstudy.git
+```
 
+2. Acesse a pasta do projeto:
+
+```bash
+cd fecapstudy
+```
+
+3. Inicie o MySQL.
+
+4. Entre na pasta `Backend` e execute:
+
+```text
+iniciar_backend.bat
+```
+
+5. Abra o arquivo:
+
+```text
+Frontend/index.html
+```
+
+em seu navegador.
+
+> Caso o MySQL esteja indisponível, o sistema possui um modo alternativo de armazenamento local em JSON.
+
+## Rotas da API
+
+| Método | Rota | Descrição |
+|---|---|---|
+| `GET` | `/api/status` | Verifica o status da API e da conexão. |
+| `POST` | `/api/sessoes` | Registra uma nova sessão de estudo. |
+| `GET` | `/api/sessoes` | Retorna as sessões de estudo cadastradas. |
+| `POST` | `/api/metas` | Salva ou atualiza a meta semanal. |
+| `GET` | `/api/relatorio/{nome}` | Retorna o relatório de estudos do aluno informado. |
+
+## Autor
+
+**Daniel Bandini Grande**
+
+Estudante de Análise e Desenvolvimento de Sistemas na FECAP.
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Daniel%20Bandini-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/daniel-bandini-grande)
+[![GitHub](https://img.shields.io/badge/GitHub-DanielBandini-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/DanielBandini)
