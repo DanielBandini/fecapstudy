@@ -1,69 +1,98 @@
-# FecapStudy
+# FecapStudy 
 
-Plataforma de apoio ao estudo desenvolvida para o Projeto Integrador da FECAP.
-O aluno registra suas sessões de estudo, ganha XP e acompanha a meta semanal;
-o responsável define a meta e recebe alertas; o administrador organiza as trilhas
-de disciplinas. Os dados são gravados em um banco MySQL por meio de uma API em C#.
+Plataforma de apoio ao estudo desenvolvida como projeto acadêmico na FECAP, com foco em **Programação Orientada a Objetos**, integração com **API em C#** e persistência de dados em **MySQL**.
 
-## Tecnologias
+O sistema permite registrar sessões de estudo, acompanhar metas semanais, organizar trilhas de disciplinas e visualizar o progresso do aluno.
 
-- **JavaScript** (núcleo orientado a objetos)
-- **HTML5 + CSS3** (interface gráfica)
-- **C# + MySQL** (backend `BackendEstudoAPI.exe`, porta 5080)
+![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=csharp&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
 
 ## Funcionalidades
 
-- Registro de sessões em três modalidades: **Pomodoro**, **Exercícios** e **Leitura**
-- Cálculo automático de XP para cada modalidade
-- Meta semanal com barra de progresso (de 30 a 3000 minutos)
-- Registro por horário ("estudei das 14h às 16h")
-- Alertas para o responsável por e-mail ou SMS (simulados)
-- Trilha de disciplinas e cronograma semanal
-- Gravação e consulta das sessões no banco de dados
+- Registro de sessões de estudo em diferentes modalidades:
+  - Pomodoro
+  - Exercícios
+  - Leitura
 
-## Conceitos de POO aplicados
+- Cálculo automático de XP de acordo com a atividade realizada.
+- Definição e acompanhamento de meta semanal de estudos.
+- Barra de progresso para visualizar o desempenho do aluno.
+- Registro de sessões por horário.
+- Organização de trilhas de disciplinas e cronograma semanal.
+- Alertas simulados para responsáveis por e-mail ou SMS.
+- Armazenamento e consulta das sessões em banco de dados MySQL.
+- Funcionamento alternativo com armazenamento local em JSON caso o banco esteja indisponível.
 
-| Conceito | Onde aparece |
+## Conceitos de Programação Orientada a Objetos
+
+O projeto aplica diferentes conceitos de POO no núcleo da aplicação:
+
+| Conceito | Aplicação no projeto |
 |---|---|
-| Abstração e encapsulamento | `Disciplina` e `MetaEstudo`, com campos privados (`#`) |
-| Classe abstrata e herança | `Usuario` → `Discente`, `Responsavel`, `Administrador` e `SessaoEstudo` → `SessaoPomodoro`, `SessaoExercicios`, `SessaoLeitura` |
-| Polimorfismo dinâmico | `calcularXp()`, `gerarFeedback()` e `gerarPainelResumo()` sobrescritos em cada classe |
-| Sobrecarga | `Discente.registrarEstudo()` aceita 3 formas de chamada |
-| Interfaces | `INotificador` e `IExportavelJson` |
-| Associação | `Responsavel` → `Discente` |
-| Agregação | `TrilhaEstudo` ◇ `Disciplina` |
-| Composição | `PlanoEstudo` ◆ `ItemCronograma` |
-| Dependência | `ServicoAlertaResponsavel` e `ClienteBackendEstudo` |
+| **Abstração e Encapsulamento** | Classes como `Disciplina` e `MetaEstudo` utilizam atributos e comportamentos controlados. |
+| **Herança** | `Usuario` é utilizado como base para `Discente`, `Responsavel` e `Administrador`. |
+| **Polimorfismo** | Métodos como `calcularXp()`, `gerarFeedback()` e `gerarPainelResumo()` possuem comportamentos específicos conforme a classe. |
+| **Sobrecarga** | `Discente.registrarEstudo()` aceita diferentes formas de chamada. |
+| **Interfaces** | Uso de `INotificador` e `IExportavelJson` para definir contratos de comportamento. |
+| **Associação** | Relação entre `Responsavel` e `Discente`. |
+| **Agregação** | `TrilhaEstudo` organiza objetos do tipo `Disciplina`. |
+| **Composição** | `PlanoEstudo` é composto por itens de cronograma. |
+| **Dependência** | Serviços como `ServicoAlertaResponsavel` e `ClienteBackendEstudo` são utilizados por outras partes do sistema. |
 
-## Estrutura
+## Arquitetura do projeto
 
+O FecapStudy foi dividido em duas camadas principais:
+
+**Frontend**  
+Interface desenvolvida com HTML, CSS e JavaScript, responsável pela interação com o usuário e aplicação dos conceitos de POO.
+
+⬇️
+
+**API / Backend**  
+Backend desenvolvido em C#, responsável pelo processamento das requisições e comunicação com o banco de dados.
+
+⬇️
+
+**Banco de Dados**  
+MySQL utilizado para persistência das sessões de estudo, metas e demais informações da aplicação.
+
+### Estrutura de pastas
+
+```text
+fecapstudy/
+│
+├── Frontend/
+│   ├── index.html
+│   ├── estilo.css
+│   ├── classes.js
+│   └── app.js
+│
+├── Backend/
+│   ├── Source/
+│   ├── BackendEstudoAPI.exe
+│   ├── banco_estudo.sql
+│   └── iniciar_backend.bat
+│
+└── README.md
 ```
-index.html    tela do sistema
-estilo.css    estilo da tela
-classes.js    classes do núcleo orientado a objetos
-app.js        eventos da tela e comunicação com o backend
-```
-
 ## Como executar
 
-1. Inicie o MySQL (por exemplo, pelo XAMPP).
-2. Execute `iniciar_backend.bat` na pasta do backend. O banco `fecap_estudo`
-   é criado automaticamente.
-3. Abra o arquivo `index.html` no navegador.
+### Pré-requisitos
 
-> Sem o MySQL ligado, o backend salva os dados em um arquivo JSON local,
-> e o sistema continua funcionando normalmente.
+Antes de iniciar, tenha instalado:
 
-## Rotas da API utilizadas
+- MySQL ou XAMPP
+- Um navegador atualizado
+- Windows para execução do backend disponibilizado no projeto
 
-| Método | Rota | Descrição |
-|---|---|---|
-| GET | `/api/status` | Verifica a conexão com o servidor |
-| POST | `/api/sessoes` | Grava uma sessão de estudo |
-| GET | `/api/sessoes` | Lista as sessões gravadas |
-| POST | `/api/metas` | Salva a meta semanal |
-| GET | `/api/relatorio/{nome}` | Relatório do discente |
+### Executando o projeto
 
-## Autores
+1. Clone o repositório:
 
-Daniel Bandini Grande
+```bash
+git clone https://github.com/DanielBandini/fecapstudy.git
+
